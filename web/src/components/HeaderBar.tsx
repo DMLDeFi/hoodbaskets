@@ -38,9 +38,6 @@ export function HeaderBar({
   onConnectWallet,
 }: HeaderBarProps) {
   const telemetry = health?.telemetry
-  const blockLabel = telemetry?.block_number
-    ? `#${telemetry.block_number.toLocaleString('en-US')}`
-    : 'syncing…'
 
   return (
     <header className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b border-black/10 bg-white/85 px-3 py-2.5 backdrop-blur-md sm:px-4 dark:border-white/10 dark:bg-[#0d1017]/85">
@@ -68,10 +65,6 @@ export function HeaderBar({
                 {telemetry?.rpc_online ? 'Live' : 'Sync'}
               </GlassBadge>
             </div>
-            <p className="mt-0.5 truncate text-[11px] font-medium text-neutral-500 tabular-nums dark:text-neutral-400">
-              Robinhood Testnet · 46630 · {blockLabel}
-              {telemetry ? ` · ${telemetry.rpc_latency_ms}ms` : ''}
-            </p>
           </div>
         </button>
       </div>
