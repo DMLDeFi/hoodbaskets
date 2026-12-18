@@ -208,14 +208,13 @@ const fallbackAdmin: AdminConfig = {
   default_mint_fee_bps: 20,
   default_redeem_fee_bps: 20,
   default_rebalance_fee_bps: 15,
-  protocol_fees_usd: 1482.65,
-  total_volume_usd: 742900,
-  total_rebalances: 19,
+  protocol_fees_usd: 0,
+  total_volume_usd: 0,
+  total_rebalances: 0,
 }
 
-const makeConstituent = (sym: string, target_bps: number, current_bps: number, tvl: number): ConstituentView => {
+const makeConstituent = (sym: string, target_bps: number): ConstituentView => {
   const t = fallbackTokens.find((x) => x.symbol === sym) ?? fallbackTokens[0]
-  const val = (tvl * current_bps) / 10000
   return {
     symbol: t.symbol,
     name: t.name,
@@ -223,12 +222,12 @@ const makeConstituent = (sym: string, target_bps: number, current_bps: number, t
     explorer_url: t.explorer_url,
     accent_hex: t.accent_hex,
     price_usd: t.price_usd,
-    change_24h_pct: t.change_24h_pct,
-    quantity: val / t.price_usd,
-    value_usd: val,
+    change_24h_pct: 0,
+    quantity: 0,
+    value_usd: 0,
     target_bps,
-    current_bps,
-    drift_bps: current_bps - target_bps,
+    current_bps: target_bps,
+    drift_bps: 0,
   }
 }
 
@@ -244,24 +243,20 @@ const fallbackBaskets: BasketView[] = [
     redeem_fee_bps: 25,
     rebalance_fee_bps: 15,
     threshold_bps: 150,
-    total_shares: 1250,
-    total_nav_usd: 125000,
+    total_shares: 0,
+    total_nav_usd: 0,
     nav_per_share: 100,
-    change_24h_pct: 4.32,
-    max_drift_bps: 360,
-    needs_rebalance: true,
-    user_shares: 25,
-    user_value_usd: 2500,
+    change_24h_pct: 0,
+    max_drift_bps: 0,
+    needs_rebalance: false,
+    user_shares: 0,
+    user_value_usd: 0,
     constituents: [
-      makeConstituent('AMD', 3500, 3280, 125000),
-      makeConstituent('PLTR', 3500, 3860, 125000),
-      makeConstituent('TSLA', 3000, 2860, 125000),
+      makeConstituent('AMD', 3500),
+      makeConstituent('PLTR', 3500),
+      makeConstituent('TSLA', 3000),
     ],
-    rebalance_legs: [
-      { symbol: 'AMD', action: 'BUY', delta_usd: 2750, delta_tokens: 16.88 },
-      { symbol: 'PLTR', action: 'SELL', delta_usd: 4500, delta_tokens: 57.25 },
-      { symbol: 'TSLA', action: 'BUY', delta_usd: 1750, delta_tokens: 4.49 },
-    ],
+    rebalance_legs: [],
   },
   {
     id: 'h-tech',
@@ -274,19 +269,19 @@ const fallbackBaskets: BasketView[] = [
     redeem_fee_bps: 20,
     rebalance_fee_bps: 15,
     threshold_bps: 150,
-    total_shares: 2400,
-    total_nav_usd: 240000,
+    total_shares: 0,
+    total_nav_usd: 0,
     nav_per_share: 100,
-    change_24h_pct: 2.69,
-    max_drift_bps: 50,
+    change_24h_pct: 0,
+    max_drift_bps: 0,
     needs_rebalance: false,
     user_shares: 0,
     user_value_usd: 0,
     constituents: [
-      makeConstituent('AMZN', 3500, 3520, 240000),
-      makeConstituent('NFLX', 2500, 2480, 240000),
-      makeConstituent('TSLA', 2500, 2550, 240000),
-      makeConstituent('AMD', 1500, 1450, 240000),
+      makeConstituent('AMZN', 3500),
+      makeConstituent('NFLX', 2500),
+      makeConstituent('TSLA', 2500),
+      makeConstituent('AMD', 1500),
     ],
     rebalance_legs: [],
   },
@@ -301,39 +296,25 @@ const fallbackBaskets: BasketView[] = [
     redeem_fee_bps: 15,
     rebalance_fee_bps: 10,
     threshold_bps: 100,
-    total_shares: 4100,
-    total_nav_usd: 410000,
+    total_shares: 0,
+    total_nav_usd: 0,
     nav_per_share: 100,
-    change_24h_pct: 2.1,
-    max_drift_bps: 20,
+    change_24h_pct: 0,
+    max_drift_bps: 0,
     needs_rebalance: false,
-    user_shares: 42.5,
-    user_value_usd: 4250,
+    user_shares: 0,
+    user_value_usd: 0,
     constituents: [
-      makeConstituent('SPY', 5500, 5480, 410000),
-      makeConstituent('AMZN', 2000, 2010, 410000),
-      makeConstituent('TSLA', 1500, 1510, 410000),
-      makeConstituent('PLTR', 1000, 1000, 410000),
+      makeConstituent('SPY', 5500),
+      makeConstituent('AMZN', 2000),
+      makeConstituent('TSLA', 1500),
+      makeConstituent('PLTR', 1000),
     ],
     rebalance_legs: [],
   },
 ]
 
-const fallbackActivity: ActivityEvent[] = [
-  {
-    id: 'evt-1',
-    kind: 'MINT',
-    basket_id: 'h-ai',
-    basket_symbol: 'H-AI',
-    wallet: '0x71c0000000000000000000000000000000009a4e',
-    summary: 'Minted 25.00 H-AI shares via USDC',
-    usd_value: 2500,
-    fee_usd: 6.25,
-    tx_hash: '0x4f91a2c8e0b3d7a1c4f69a2d1800000000000000000000000000000000000001',
-    onchain: false,
-    timestamp: Math.floor(Date.now() / 1000) - 1800,
-  },
-]
+const fallbackActivity: ActivityEvent[] = []
 
 async function fetchLiveRpcBlock(): Promise<{ block: number; latency: number; online: boolean }> {
   const t0 = performance.now()
@@ -395,7 +376,21 @@ export const api = {
   tokens: (wallet?: string, signal?: AbortSignal) =>
     withFallback(
       () => req<TokensResponse>(`/api/tokens${wallet ? `?wallet=${encodeURIComponent(wallet)}` : ''}`, { signal }),
-      () => ({ eth_balance: wallet ? 0.5 : null, tokens: fallbackTokens }),
+      async () => {
+        if (!wallet) return { eth_balance: null, tokens: fallbackTokens }
+        try {
+          const r = await fetch(RPC_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_getBalance', params: [wallet, 'latest'] }),
+          })
+          const j = (await r.json()) as { result?: string }
+          const eth_balance = j.result ? Number(BigInt(j.result)) / 1e18 : 0
+          return { eth_balance, tokens: fallbackTokens }
+        } catch {
+          return { eth_balance: 0, tokens: fallbackTokens }
+        }
+      },
     ),
 
   baskets: (wallet?: string, signal?: AbortSignal) =>
@@ -574,7 +569,7 @@ export const api = {
           needs_rebalance: false,
           user_shares: seed / 100,
           user_value_usd: seed,
-          constituents: payload.targets.map((t) => makeConstituent(t.symbol, t.target_bps, t.target_bps, seed)),
+          constituents: payload.targets.map((t) => makeConstituent(t.symbol, t.target_bps)),
           rebalance_legs: [],
         }
         fallbackBaskets.push(basket)
