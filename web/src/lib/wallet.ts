@@ -172,12 +172,7 @@ export async function connectWallet(
 ): Promise<WalletState> {
   const eth = getProvider()
   if (!eth) {
-    return {
-      address: DEMO_WALLET,
-      mode: 'demo',
-      chainId: targetChainId,
-      onRobinhoodTestnet: targetChainId === ROBINHOOD_TESTNET.chainIdDec,
-    }
+    throw new Error('No EVM wallet detected. Install or unlock MetaMask or Rabby to connect.')
   }
 
   let accounts: string[]
