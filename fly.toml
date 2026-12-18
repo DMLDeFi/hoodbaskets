@@ -1,0 +1,37 @@
+app = "hoodbaskets"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "8787"
+  HOODBASKETS_DIST_DIR = "/app/dist"
+  HOODBASKETS_STATE_FILE = "/app/data/state.json"
+  ROBINHOOD_CHAIN_ID = "46630"
+  ROBINHOOD_RPC_URL = "https://rpc.testnet.chain.robinhood.com"
+  ROBINHOOD_EXPLORER_URL = "https://explorer.testnet.chain.robinhood.com"
+
+[mounts]
+  source = "hoodbaskets_data"
+  destination = "/app/data"
+
+[http_service]
+  internal_port = 8787
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/api/health"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"

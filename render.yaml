@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: hoodbaskets
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: hoodbaskets-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: "8787"
+      - key: HOODBASKETS_DIST_DIR
+        value: /app/dist
+      - key: HOODBASKETS_STATE_FILE
+        value: /app/data/state.json
+      - key: ROBINHOOD_CHAIN_ID
+        value: "46630"
+      - key: ROBINHOOD_RPC_URL
+        value: https://rpc.testnet.chain.robinhood.com
+      - key: ROBINHOOD_EXPLORER_URL
+        value: https://explorer.testnet.chain.robinhood.com
+      - key: HOODBASKETS_FACTORY_ADDRESS
+        sync: false
+      - key: HOODBASKETS_ORACLE_ADDRESS
+        sync: false
+      - key: HOODBASKETS_VAULT_HAI
+        sync: false
+      - key: HOODBASKETS_VAULT_HTECH
+        sync: false
+      - key: HOODBASKETS_VAULT_HCORE
+        sync: false

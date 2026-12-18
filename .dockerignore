@@ -1,0 +1,27 @@
+# Git & local env
+.git
+.gitignore
+.env
+.env.local
+.env.*.local
+
+# Frontend build artifacts & dependencies
+web/node_modules
+web/dist
+web/tsconfig.tsbuildinfo
+
+# Rust build artifacts & Windows-local toolchain override
+server/target
+server/rust-toolchain.toml
+
+# Solidity / Foundry build outputs
+contracts/out
+contracts/cache
+contracts/broadcast
+
+# Local persisted data & temporary files
+data/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

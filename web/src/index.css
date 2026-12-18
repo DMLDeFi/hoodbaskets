@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  /* Subtle scrollbars + smooth ease-in scroll for panel columns */
+  * {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 120, 130, 0.28) transparent;
+  }
+}
+
+/* Smooth ease-in transitions for bordered panels and cards */
+.hood-panel {
+  transition:
+    border-color 300ms ease-in,
+    background-color 300ms ease-in,
+    color 300ms ease-in;
+}
+
+/* High-contrast slide-to-confirm track and label readability in Dark & Light Mode */
+.hood-rebalance-slider [data-glass-slide="bed"] {
+  background-color: rgba(15, 23, 42, 0.08);
+}
+
+.dark .hood-rebalance-slider [data-glass-slide="bed"] {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.hood-rebalance-slider [data-glass-slide="label"]:not(.text-red-600) {
+  color: #262626;
+}
+
+.dark .hood-rebalance-slider [data-glass-slide="label"]:not(.text-red-600) {
+  color: #f4f4f5;
+}
+
+.hood-rebalance-slider [data-glass-slide="label"] > span > span:first-child {
+  color: #52525b;
+}
+
+.dark .hood-rebalance-slider [data-glass-slide="label"] > span > span:first-child {
+  color: #d4d4d8;
+}
+
+.hood-rebalance-slider [data-glass-host][data-disabled] {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  #root,
+  * {
+    scroll-behavior: auto;
+  }
+
+  .hood-panel {
+    transition: none;
+  }
+
+  .hood-rebalance-slider [data-glass-slide="label"] > span > span:first-child {
+    color: #262626;
+  }
+
+  .dark .hood-rebalance-slider [data-glass-slide="label"] > span > span:first-child {
+    color: #f4f4f5;
+  }
+}
