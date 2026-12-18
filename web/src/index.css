@@ -17,6 +17,14 @@
     scrollbar-width: thin;
     scrollbar-color: rgba(120, 120, 130, 0.28) transparent;
   }
+
+  /* Ensure frosted glass fallback renders crisply on mobile viewports */
+  @media (max-width: 768px) {
+    [data-glass-host] {
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+    }
+  }
 }
 
 /* Smooth ease-in transitions for bordered panels and cards */
