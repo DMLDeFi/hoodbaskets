@@ -15,6 +15,7 @@ import {
   WalletIcon,
 } from './Icons'
 import { TokenMarqueeRow } from './TokenLogo'
+import { DisclaimerFooter } from './DisclaimerFooter'
 import { RoadmapSection } from './RoadmapSection'
 
 export interface OnboardingViewProps {
@@ -477,6 +478,7 @@ export function OnboardingView({
 
         <RoadmapSection />
       </main>
+      <DisclaimerFooter />
     </div>
   )
 }

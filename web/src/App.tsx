@@ -34,6 +34,7 @@ import {
   type WalletState,
 } from '@/lib/wallet'
 import { AdminView } from './components/AdminView'
+import { DisclaimerFooter } from './components/DisclaimerFooter'
 import { BasketDetail } from './components/BasketDetail'
 import { BasketSidebar } from './components/BasketSidebar'
 import { FactoryView } from './components/FactoryView'
@@ -639,7 +640,7 @@ export default function App() {
   }
 
   return (
-    <div className="grid min-h-dvh grid-rows-[auto_minmax(0,1fr)] bg-neutral-50 text-neutral-950 lg:h-dvh dark:bg-[#090b10] dark:text-neutral-50">
+    <div className="grid min-h-dvh grid-rows-[auto_minmax(0,1fr)_auto] bg-neutral-50 text-neutral-950 lg:h-dvh dark:bg-[#090b10] dark:text-neutral-50">
       <HeaderBar
         tab={tab}
         onTabChange={handleTabChange}
@@ -720,6 +721,8 @@ export default function App() {
           onRefreshConfig={handleRefreshConfig}
         />
       )}
+
+      <DisclaimerFooter compact />
 
       <GlassToaster title="HoodBaskets" side="bottom" align="end" />
     </div>
