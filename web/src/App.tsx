@@ -39,18 +39,25 @@ import { BasketSidebar } from './components/BasketSidebar'
 import { FactoryView } from './components/FactoryView'
 import { HeaderBar, type NavTab } from './components/HeaderBar'
 import { OnboardingView } from './components/OnboardingView'
+import { RoadmapView } from './components/RoadmapSection'
 import { TokensView } from './components/TokensView'
 import { TradeInspector } from './components/TradeInspector'
 
 const HEALTH_POLL_INTERVAL_MS = 12_000
+
+function isRoadmapPath(): boolean {
+  if (typeof window === 'undefined') return false
+  const clean = window.location.pathname.replace(/\/+$/, '').toLowerCase()
+  return clean === '/roadmap'
+}
 
 function isAbortError(err: unknown): boolean {
   return err instanceof DOMException && err.name === 'AbortError'
 }
 
 export default function App() {
-  const [showOnboarding, setShowOnboarding] = useState(true)
-  const [tab, setTab] = useState<NavTab>('baskets')
+  const [showOnboarding, setShowOnboarding] = useState(() => !isRoadmapPath())
+  const [tab, setTab] = useState<NavTab>(() => (isRoadmapPath() ? 'roadmap' : 'baskets'))
   const [dark, setDark] = useState(true)
   const [health, setHealth] = useState<HealthResponse | null>(null)
   const [config, setConfig] = useState<ProtocolConfigResponse | null>(null)
@@ -587,11 +594,28 @@ export default function App() {
     }
   }
 
+  const handleTabChange = (nextTab: NavTab) => {
+    setTab(nextTab)
+    if (typeof window !== 'undefined') {
+      const target = nextTab === 'roadmap' ? '/roadmap' : '/'
+      if (window.location.pathname !== target) {
+        window.history.replaceState(null, '', target)
+      }
+    }
+  }
+
+  const handleOpenOnboarding = () => {
+    setShowOnboarding(true)
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      window.history.replaceState(null, '', '/')
+    }
+  }
+
   const handleEnterApp = (basketId?: string, nextTab: NavTab = 'baskets') => {
     if (basketId) {
       setSelectedId(basketId)
     }
-    setTab(nextTab)
+    handleTabChange(nextTab)
     setShowOnboarding(false)
   }
 
@@ -618,8 +642,8 @@ export default function App() {
     <div className="grid min-h-dvh grid-rows-[auto_minmax(0,1fr)] bg-neutral-50 text-neutral-950 lg:h-dvh dark:bg-[#090b10] dark:text-neutral-50">
       <HeaderBar
         tab={tab}
-        onTabChange={setTab}
-        onOpenOnboarding={() => setShowOnboarding(true)}
+        onTabChange={handleTabChange}
+        onOpenOnboarding={handleOpenOnboarding}
         health={health}
         wallet={wallet}
         dark={dark}
@@ -683,6 +707,8 @@ export default function App() {
           onCreateBasket={handleCreateBasket}
         />
       )}
+
+      {tab === 'roadmap' && <RoadmapView />}
 
       {tab === 'admin' && (
         <AdminView

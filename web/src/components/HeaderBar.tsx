@@ -10,7 +10,7 @@ import { shortAddr, type HealthResponse } from '@/lib/api'
 import type { WalletState } from '@/lib/wallet'
 import { BoltIcon, LayersIcon, MoonIcon, RefreshIcon, SunIcon, WalletIcon } from './Icons'
 
-export type NavTab = 'baskets' | 'tokens' | 'factory' | 'admin'
+export type NavTab = 'baskets' | 'tokens' | 'factory' | 'roadmap' | 'admin'
 
 export interface HeaderBarProps {
   tab: NavTab
@@ -79,6 +79,7 @@ export function HeaderBar({
           { value: 'baskets', label: 'Baskets' },
           { value: 'tokens', label: 'Tokens' },
           { value: 'factory', label: 'Factory' },
+          { value: 'roadmap', label: 'Roadmap' },
           { value: 'admin', label: 'Admin' },
         ]}
       />

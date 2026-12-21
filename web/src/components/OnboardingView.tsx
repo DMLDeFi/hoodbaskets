@@ -15,6 +15,7 @@ import {
   WalletIcon,
 } from './Icons'
 import { TokenMarqueeRow } from './TokenLogo'
+import { RoadmapSection } from './RoadmapSection'
 
 export interface OnboardingViewProps {
   baskets: BasketView[]
@@ -55,9 +56,6 @@ export function OnboardingView({
   const telemetry = health?.telemetry
   const totalTvl = baskets.reduce((sum, b) => sum + b.total_nav_usd, 0)
   const featured = baskets.find((b) => b.id === selectedId) ?? baskets[0] ?? null
-  const blockLabel = telemetry?.block_number
-    ? `#${telemetry.block_number.toLocaleString('en-US')}`
-    : 'syncing…'
 
   const enterWithSweep = (
     event: MouseEvent<HTMLElement>,
@@ -101,13 +99,20 @@ export function OnboardingView({
                 {telemetry?.rpc_online ? 'Live' : 'Sync'}
               </GlassBadge>
             </div>
-            <p className="mt-0.5 truncate text-[11px] font-medium text-neutral-500 tabular-nums dark:text-neutral-400">
-              Robinhood Chain Testnet · 46630 · {blockLabel}
-            </p>
           </div>
         </div>
 
         <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <GlassButton
+            size="md"
+            aria-label="View Roadmap"
+            className="shadow-none"
+            onClick={() =>
+              document.getElementById('roadmap')?.scrollIntoView({ behavior: 'smooth' })
+            }
+          >
+            Roadmap
+          </GlassButton>
           <GlassButton
             size="md"
             className="w-10 !px-0 shadow-none"
@@ -470,91 +475,7 @@ export function OnboardingView({
           </div>
         </section>
 
-        {/* Roadmap */}
-        <section className="rounded-3xl border border-black/10 bg-white/80 p-6 shadow-none dark:border-white/10 dark:bg-white/[0.03] sm:p-8">
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <div>
-              <h2 className="text-lg font-semibold tracking-tight sm:text-xl">Roadmap</h2>
-              <p className="mt-1 text-xs text-neutral-600 dark:text-neutral-400">
-                Path from Robinhood Chain Testnet (46630) to full mainnet ecosystem
-              </p>
-            </div>
-            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
-              Phase 1 Active
-            </span>
-          </div>
-
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-            <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/[0.06] p-4 transition-all duration-300 ease-in hover:-translate-y-0.5">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
-                <span className="text-emerald-700 dark:text-emerald-300">Phase 1</span>
-                <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-[10px] text-white">Active</span>
-              </div>
-              <h3 className="mt-2 text-sm font-semibold">Foundation (Testnet polish)</h3>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-                <li>• Public roadmap page and docs</li>
-                <li>• Faucet and onboarding improvements</li>
-                <li>• Contract audit prep, plus a public bug bounty</li>
-                <li>• More flagship baskets (e.g. Semis, Defensive, Dividend)</li>
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-black/10 bg-black/[0.015] p-4 transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-sky-500/40 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
-                <span className="text-sky-700 dark:text-sky-300">Phase 2</span>
-                <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] text-sky-700 dark:text-sky-300">Next</span>
-              </div>
-              <h3 className="mt-2 text-sm font-semibold">Community Expansion</h3>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-                <li>• Promotional Collaborations: KOL and creator campaigns, testnet quests with points, leaderboards, giveaways, and a &ldquo;Top Basket Creator&rdquo; contest in Factory Studio.</li>
-                <li>• Mutual and B2B Collaborations: partnerships with other Robinhood Chain projects, cross-promos and co-hosted events, and integrations with wallets, dashboards and oracle providers.</li>
-                <li>• Ambassador program and a Discord/Telegram community hub</li>
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-black/10 bg-black/[0.015] p-4 transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-indigo-500/40 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
-                <span className="text-indigo-700 dark:text-indigo-300">Phase 3</span>
-                <span className="rounded bg-black/5 px-1.5 py-0.5 text-[10px] text-neutral-600 dark:bg-white/10 dark:text-neutral-300">Planned</span>
-              </div>
-              <h3 className="mt-2 text-sm font-semibold">Mainnet Launch</h3>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-                <li>• Chainlink oracle and USDG settlement</li>
-                <li>• Security audit completed and published</li>
-                <li>• Mainnet launch with the three flagship vaults</li>
-                <li>• Fee dashboard and transparent treasury reporting</li>
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-black/10 bg-black/[0.015] p-4 transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-amber-500/40 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
-                <span className="text-amber-700 dark:text-amber-300">Phase 4</span>
-                <span className="rounded bg-black/5 px-1.5 py-0.5 text-[10px] text-neutral-600 dark:bg-white/10 dark:text-neutral-300">Planned</span>
-              </div>
-              <h3 className="mt-2 text-sm font-semibold">Product Growth</h3>
-              <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-                <li>• Creator revenue share, so basket builders earn from the vaults they deploy</li>
-                <li>• Basket leaderboard and performance analytics</li>
-                <li>• Automated rebalancing keepers or AI agents</li>
-                <li>• Mobile-friendly app and portfolio tracker</li>
-              </ul>
-            </div>
-
-            <div className="rounded-2xl border border-black/10 bg-black/[0.015] p-4 transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-fuchsia-500/40 md:col-span-2 lg:col-span-2 dark:border-white/10 dark:bg-white/[0.02]">
-              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider">
-                <span className="text-fuchsia-700 dark:text-fuchsia-300">Phase 5</span>
-                <span className="rounded bg-black/5 px-1.5 py-0.5 text-[10px] text-neutral-600 dark:bg-white/10 dark:text-neutral-300">Future</span>
-              </div>
-              <h3 className="mt-2 text-sm font-semibold">Ecosystem</h3>
-              <ul className="mt-2 grid gap-1.5 text-xs leading-relaxed text-neutral-600 sm:grid-cols-2 dark:text-neutral-300">
-                <li>• Baskets usable as collateral or in lending and DeFi integrations</li>
-                <li>• Governance token or community voting on new baskets and fees</li>
-                <li>• Public API and SDK for other apps to build on HoodBaskets</li>
-                <li>• Themed baskets (AI, energy, crypto-linked equities) as new Stock Tokens arrive</li>
-              </ul>
-            </div>
-          </div>
-        </section>
+        <RoadmapSection />
       </main>
     </div>
   )
