@@ -38,7 +38,7 @@ export function BasketDetail({ basket, activity, onRebalance }: BasketDetailProp
   return (
     <section className="flex min-h-0 min-w-0 flex-col gap-3 overflow-auto pr-0.5">
       {/* Hero stage: moving tradable asset ribbons behind centered header + two compact GlassCard live tiles */}
-      <div className="hood-panel relative shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-neutral-100/90 px-4 py-6 shadow-none sm:px-5 dark:border-white/10 dark:bg-[#101521]">
+      <div className="hood-panel relative shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-neutral-100/90 px-4 py-6 shadow-none sm:px-5 dark:border-white/10 dark:bg-[#141418]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-3 overflow-hidden"
@@ -173,7 +173,7 @@ export function BasketDetail({ basket, activity, onRebalance }: BasketDetailProp
                       <span
                         className={`inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold ${
                           driftWarn
-                            ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                            ? 'border border-black/15 bg-black/8 text-neutral-900 dark:border-white/20 dark:bg-white/12 dark:text-white'
                             : 'bg-black/5 text-neutral-600 dark:bg-white/10 dark:text-neutral-300'
                         }`}
                       >
@@ -191,7 +191,7 @@ export function BasketDetail({ basket, activity, onRebalance }: BasketDetailProp
                         href={c.explorer_url}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-600 underline decoration-neutral-400/60 underline-offset-2 transition-colors hover:text-emerald-600 dark:text-neutral-300 dark:decoration-neutral-500/60 dark:hover:text-emerald-400"
                       >
                         {shortAddr(c.address)}
                         <ExternalLinkIcon className="size-3" />
@@ -215,7 +215,7 @@ export function BasketDetail({ basket, activity, onRebalance }: BasketDetailProp
           <span
             className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
               basket.needs_rebalance
-                ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                ? 'bg-black/8 text-neutral-800 dark:bg-white/12 dark:text-neutral-100'
                 : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
             }`}
           >
@@ -257,7 +257,7 @@ export function BasketDetail({ basket, activity, onRebalance }: BasketDetailProp
           </p>
         )}
 
-        <div className="hood-rebalance-slider mt-4 rounded-full border border-black/10 bg-neutral-100/90 p-1 dark:border-white/15 dark:bg-[#131926]">
+        <div className="hood-rebalance-slider mt-4 rounded-full border border-black/10 bg-neutral-100/90 p-1 dark:border-white/15 dark:bg-[#141418]">
           <GlassSlideToConfirm
             size="md"
             fillClassName="bg-emerald-600 text-white dark:bg-emerald-600 dark:text-white"
@@ -318,7 +318,7 @@ export function BasketDetail({ basket, activity, onRebalance }: BasketDetailProp
                           target="_blank"
                           rel="noreferrer"
                           aria-label={`View transaction ${shortAddr(evt.tx_hash)} on Robinhood Blockscout explorer`}
-                          className="inline-flex items-center gap-1 text-sky-600 hover:underline dark:text-sky-400"
+                          className="inline-flex items-center gap-1 text-neutral-600 underline decoration-neutral-400/60 underline-offset-2 transition-colors hover:text-emerald-600 dark:text-neutral-300 dark:decoration-neutral-500/60 dark:hover:text-emerald-400"
                         >
                           tx {shortAddr(evt.tx_hash)}
                           <ExternalLinkIcon className="size-3" />

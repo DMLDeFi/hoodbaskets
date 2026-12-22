@@ -640,7 +640,7 @@ export default function App() {
   }
 
   return (
-    <div className="grid min-h-dvh grid-rows-[auto_minmax(0,1fr)_auto] bg-neutral-50 text-neutral-950 lg:h-dvh dark:bg-[#090b10] dark:text-neutral-50">
+    <div className="grid min-h-dvh grid-rows-[auto_minmax(0,1fr)_auto] bg-neutral-50 text-neutral-950 lg:h-dvh dark:bg-[#09090b] dark:text-neutral-50">
       <HeaderBar
         tab={tab}
         onTabChange={handleTabChange}

@@ -1,6 +1,22 @@
 import { fmtPct, fmtUsd, type BasketView, type CreateBasketPayload, type TokenWithBalance } from '@/lib/api'
 import { CreateBasketDialog } from './CreateBasketDialog'
 
+const ACTIVE_BAR_SHADES = [
+  'bg-emerald-600 dark:bg-emerald-500',
+  'bg-emerald-500/75 dark:bg-emerald-400/75',
+  'bg-emerald-500/50 dark:bg-emerald-400/50',
+  'bg-emerald-500/35 dark:bg-emerald-400/35',
+  'bg-emerald-500/20 dark:bg-emerald-400/20',
+]
+
+const NEUTRAL_BAR_SHADES = [
+  'bg-neutral-800 dark:bg-neutral-200',
+  'bg-neutral-600 dark:bg-neutral-400',
+  'bg-neutral-400 dark:bg-neutral-500',
+  'bg-neutral-300 dark:bg-neutral-600',
+  'bg-neutral-200 dark:bg-neutral-700',
+]
+
 export interface BasketSidebarProps {
   baskets: BasketView[]
   selectedId: string
@@ -58,7 +74,7 @@ export function BasketSidebar({
                   <div className="flex items-center gap-2">
                     <span className="text-sm font-semibold tracking-tight">{basket.symbol}</span>
                     {basket.needs_rebalance && (
-                      <span className="rounded-md bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-amber-700 dark:text-amber-300">
+                      <span className="rounded-md bg-black/8 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-700 dark:bg-white/12 dark:text-neutral-200">
                         Drift {basket.max_drift_bps} bps
                       </span>
                     )}
@@ -79,13 +95,17 @@ export function BasketSidebar({
                 </div>
               </div>
 
-              <div className="mt-2.5 flex h-1.5 w-full overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
-                {basket.constituents.map((c) => (
+              <div className="mt-2.5 flex h-1.5 w-full gap-0.5 overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
+                {basket.constituents.map((c, idx) => (
                   <span
                     key={c.symbol}
+                    className={
+                      active
+                        ? ACTIVE_BAR_SHADES[idx % ACTIVE_BAR_SHADES.length]
+                        : NEUTRAL_BAR_SHADES[idx % NEUTRAL_BAR_SHADES.length]
+                    }
                     style={{
                       width: `${(c.target_bps / 100).toFixed(1)}%`,
-                      backgroundColor: c.accent_hex,
                     }}
                     title={`${c.symbol} ${(c.target_bps / 100).toFixed(0)}%`}
                   />

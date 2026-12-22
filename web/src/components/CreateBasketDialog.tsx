@@ -169,7 +169,7 @@ export function CreateBasketDialog({
               className={
                 totalBps === 10_000
                   ? 'text-emerald-600 dark:text-emerald-400'
-                  : 'text-amber-600 dark:text-amber-400'
+                  : 'text-neutral-500 dark:text-neutral-400'
               }
             >
               {totalBps.toLocaleString()} / 10,000 bps ({(totalBps / 100).toFixed(1)}%)

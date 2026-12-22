@@ -153,11 +153,11 @@ export function TradeInspector({
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                 isOnChain
                   ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-                  : 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                  : 'bg-black/6 text-neutral-700 dark:bg-white/10 dark:text-neutral-300'
               }`}
             >
               <span
-                className={`size-1.5 rounded-full ${isOnChain ? 'bg-emerald-500' : 'bg-sky-500'}`}
+                className={`size-1.5 rounded-full ${isOnChain ? 'bg-emerald-500' : 'bg-neutral-400'}`}
               />
               {isOnChain ? `On-Chain · ${chainId}` : 'Testnet Simulator'}
             </span>
@@ -322,7 +322,7 @@ export function TradeInspector({
         {validationError && (
           <p
             role="alert"
-            className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-center text-xs font-medium text-amber-700 dark:text-amber-300"
+            className="rounded-xl border border-black/15 bg-black/[0.04] px-3 py-2 text-center text-xs font-medium text-neutral-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-neutral-200"
           >
             {validationError}
           </p>

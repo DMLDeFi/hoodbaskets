@@ -34,6 +34,22 @@ const FADE_MASK = `url("data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 1" preserveAspectRatio="none"><linearGradient id="f"><stop offset="0" stop-opacity="0"/><stop offset=".12"/><stop offset=".88"/><stop offset="1" stop-opacity="0"/></linearGradient><rect width="100" height="1" fill="url(#f)"/></svg>',
 )}")`
 
+const ACTIVE_BAR_SHADES = [
+  'bg-emerald-600 dark:bg-emerald-500',
+  'bg-emerald-500/75 dark:bg-emerald-400/75',
+  'bg-emerald-500/50 dark:bg-emerald-400/50',
+  'bg-emerald-500/35 dark:bg-emerald-400/35',
+  'bg-emerald-500/20 dark:bg-emerald-400/20',
+]
+
+const NEUTRAL_BAR_SHADES = [
+  'bg-neutral-800 dark:bg-neutral-200',
+  'bg-neutral-600 dark:bg-neutral-400',
+  'bg-neutral-400 dark:bg-neutral-500',
+  'bg-neutral-300 dark:bg-neutral-600',
+  'bg-neutral-200 dark:bg-neutral-700',
+]
+
 const fadeStyle: CSSProperties = {
   maskImage: FADE_MASK,
   WebkitMaskImage: FADE_MASK,
@@ -80,9 +96,9 @@ export function OnboardingView({
   }
 
   return (
-    <div className="min-h-dvh overflow-y-auto bg-neutral-50 text-neutral-950 dark:bg-[#090b10] dark:text-neutral-50">
+    <div className="min-h-dvh overflow-y-auto bg-neutral-50 text-neutral-950 dark:bg-[#09090b] dark:text-neutral-50">
       {/* Top 40px (md) navigation bar */}
-      <header className="sticky top-0 z-20 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b border-black/10 bg-white/85 px-4 py-3 backdrop-blur-md sm:px-5 dark:border-white/10 dark:bg-[#0d1017]/85">
+      <header className="sticky top-0 z-20 flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b border-black/10 bg-white/85 px-4 py-3 backdrop-blur-md sm:px-5 dark:border-white/10 dark:bg-[#0c0c0f]/85">
         <div className="flex min-w-0 max-w-full shrink-0 items-center gap-2.5 sm:gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white shadow-none">
             <LayersIcon className="size-4" />
@@ -94,7 +110,9 @@ export function OnboardingView({
               </span>
               <GlassBadge
                 className={`shrink-0 ${
-                  telemetry?.rpc_online ? 'bg-emerald-600' : 'bg-amber-600'
+                  telemetry?.rpc_online
+                    ? 'bg-emerald-600'
+                    : 'bg-neutral-600 dark:bg-neutral-700'
                 }`}
               >
                 {telemetry?.rpc_online ? 'Live' : 'Sync'}
@@ -135,7 +153,7 @@ export function OnboardingView({
 
       <main className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-7 sm:px-5 sm:py-8">
         {/* Hero Stage */}
-        <section className="hood-panel relative isolate grid gap-6 overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-6 shadow-none sm:p-8 lg:grid-cols-[1.15fr_0.95fr] lg:items-center dark:border-white/10 dark:bg-[#0e131e]">
+        <section className="hood-panel relative isolate grid gap-6 overflow-hidden rounded-3xl border border-black/10 bg-white/80 p-6 shadow-none sm:p-8 lg:grid-cols-[1.15fr_0.95fr] lg:items-center dark:border-white/10 dark:bg-[#111114]">
           <div className="flex flex-col items-center space-y-5 text-center lg:items-start lg:text-left">
             <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
               Own diversified Stock Token baskets in one click.
@@ -179,7 +197,7 @@ export function OnboardingView({
           </div>
 
           {/* Live animated tradable asset ribbon behind 2 compact GlassCard live tiles */}
-          <div className="relative flex min-h-60 items-center justify-center overflow-hidden rounded-2xl border border-black/10 bg-neutral-100/90 p-5 shadow-none dark:border-white/10 dark:bg-[#111827]">
+          <div className="relative flex min-h-60 items-center justify-center overflow-hidden rounded-2xl border border-black/10 bg-neutral-100/90 p-5 shadow-none dark:border-white/10 dark:bg-[#141418]">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 flex flex-col justify-center gap-3 overflow-hidden"
@@ -249,7 +267,7 @@ export function OnboardingView({
             <div className="hood-panel flex flex-col justify-between gap-4 rounded-2xl border border-black/10 bg-white/80 p-5 shadow-none dark:border-white/10 dark:bg-white/[0.03]">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                  <span className="rounded-full bg-black/6 px-2.5 py-0.5 text-[11px] font-semibold text-neutral-700 dark:bg-white/10 dark:text-neutral-300">
                     Step 1
                   </span>
                   <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
@@ -265,13 +283,12 @@ export function OnboardingView({
               </div>
               <GlassButton
                 size="md"
-                material="tinted"
                 aria-label={
                   wallet
                     ? `Wallet connected ${shortAddr(wallet.address)}`
                     : 'Connect wallet or enable Demo Mode'
                 }
-                className="w-full bg-slate-700 text-white shadow-none dark:bg-slate-700 dark:text-white"
+                className="w-full shadow-none"
                 icon={<WalletIcon />}
                 iconPosition="start"
                 onClick={() => void onConnectWallet()}
@@ -284,7 +301,7 @@ export function OnboardingView({
             <div className="hood-panel flex flex-col justify-between gap-4 rounded-2xl border border-black/10 bg-white/80 p-5 shadow-none dark:border-white/10 dark:bg-white/[0.03]">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-sky-700 dark:text-sky-300">
+                  <span className="rounded-full bg-black/6 px-2.5 py-0.5 text-[11px] font-semibold text-neutral-700 dark:bg-white/10 dark:text-neutral-300">
                     Step 2
                   </span>
                   <span className="text-xs font-medium text-neutral-500 tabular-nums dark:text-neutral-400">
@@ -322,7 +339,7 @@ export function OnboardingView({
             <div className="hood-panel flex flex-col justify-between gap-4 rounded-2xl border border-black/10 bg-white/80 p-5 shadow-none dark:border-white/10 dark:bg-white/[0.03]">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 dark:text-indigo-300">
+                  <span className="rounded-full bg-black/6 px-2.5 py-0.5 text-[11px] font-semibold text-neutral-700 dark:bg-white/10 dark:text-neutral-300">
                     Step 3
                   </span>
                   <span className="text-xs font-medium text-neutral-500 dark:text-neutral-400">
@@ -346,9 +363,8 @@ export function OnboardingView({
                 </GlassButton>
                 <GlassButton
                   size="md"
-                  material="tinted"
                   aria-label="Explore Factory"
-                  className="bg-slate-700 text-white shadow-none dark:bg-slate-700 dark:text-white"
+                  className="shadow-none"
                   onClick={(e) => enterWithSweep(e, featured?.id, 'factory')}
                 >
                   Factory
@@ -416,13 +432,17 @@ export function OnboardingView({
                   </p>
 
                   <div>
-                    <div className="flex h-2 w-full overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
-                      {b.constituents.map((c) => (
+                    <div className="flex h-2 w-full gap-0.5 overflow-hidden rounded-full bg-black/5 dark:bg-white/10">
+                      {b.constituents.map((c, idx) => (
                         <span
                           key={c.symbol}
+                          className={
+                            active
+                              ? ACTIVE_BAR_SHADES[idx % ACTIVE_BAR_SHADES.length]
+                              : NEUTRAL_BAR_SHADES[idx % NEUTRAL_BAR_SHADES.length]
+                          }
                           style={{
                             width: `${(c.target_bps / 100).toFixed(1)}%`,
-                            backgroundColor: c.accent_hex,
                           }}
                           title={`${c.symbol} ${(c.target_bps / 100).toFixed(0)}%`}
                         />
@@ -445,7 +465,7 @@ export function OnboardingView({
 
         {/* How HoodBaskets Works */}
         <section className="grid gap-3 pb-4 md:grid-cols-3">
-          <div className="hood-panel group rounded-2xl border border-black/10 bg-white/80 p-4 shadow-none transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-emerald-500/35 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-emerald-400/35">
+          <div className="hood-panel group rounded-2xl border border-black/10 bg-white/80 p-4 shadow-none transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-black/25 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25">
             <div className="flex items-center gap-2 text-sm font-semibold">
               <LayersIcon className="size-4 text-emerald-600 transition-transform duration-300 ease-in group-hover:scale-110 dark:text-emerald-400" />
               <span>Single-Token Equity Exposure</span>
@@ -455,9 +475,9 @@ export function OnboardingView({
             </p>
           </div>
 
-          <div className="hood-panel group rounded-2xl border border-black/10 bg-white/80 p-4 shadow-none transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-sky-500/35 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-sky-400/35">
+          <div className="hood-panel group rounded-2xl border border-black/10 bg-white/80 p-4 shadow-none transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-black/25 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25">
             <div className="flex items-center gap-2 text-sm font-semibold">
-              <ScaleIcon className="size-4 text-sky-600 transition-transform duration-300 ease-in group-hover:scale-110 dark:text-sky-400" />
+              <ScaleIcon className="size-4 text-emerald-600 transition-transform duration-300 ease-in group-hover:scale-110 dark:text-emerald-400" />
               <span>Oracle-Driven Rebalancing</span>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">
@@ -465,9 +485,9 @@ export function OnboardingView({
             </p>
           </div>
 
-          <div className="hood-panel group rounded-2xl border border-black/10 bg-white/80 p-4 shadow-none transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-indigo-500/35 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-indigo-400/35">
+          <div className="hood-panel group rounded-2xl border border-black/10 bg-white/80 p-4 shadow-none transition-all duration-300 ease-in hover:-translate-y-0.5 hover:border-black/25 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/25">
             <div className="flex items-center gap-2 text-sm font-semibold">
-              <ShieldIcon className="size-4 text-indigo-600 transition-transform duration-300 ease-in group-hover:scale-110 dark:text-indigo-400" />
+              <ShieldIcon className="size-4 text-emerald-600 transition-transform duration-300 ease-in group-hover:scale-110 dark:text-emerald-400" />
               <span>Owned Protocol & Fee Switches</span>
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">

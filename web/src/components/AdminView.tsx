@@ -33,10 +33,10 @@ function StatusPill({ live }: { live: boolean }) {
       className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
         live
           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
-          : 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+          : 'bg-black/6 text-neutral-600 dark:bg-white/10 dark:text-neutral-300'
       }`}
     >
-      <span className={`size-1.5 rounded-full ${live ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+      <span className={`size-1.5 rounded-full ${live ? 'bg-emerald-500' : 'bg-neutral-400'}`} />
       {live ? 'Live On-Chain' : 'Not Deployed Yet'}
     </span>
   )
@@ -224,7 +224,11 @@ export function AdminView({
           <GlassButton
             size="lg"
             material="tinted"
-            className={admin.paused ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}
+            className={
+              admin.paused
+                ? 'bg-emerald-600 text-white'
+                : 'bg-neutral-900 text-white dark:bg-white dark:text-neutral-900'
+            }
             disabled={busy}
             onClick={handleTogglePause}
           >
@@ -322,7 +326,7 @@ export function AdminView({
                     href={`${explorerBase}/address/${activeFactoryAddr}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 self-start font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400"
+                    className="inline-flex items-center gap-1 self-start font-mono text-[11px] text-neutral-600 underline decoration-neutral-400/60 underline-offset-2 transition-colors hover:text-emerald-600 dark:text-neutral-300 dark:decoration-neutral-500/60 dark:hover:text-emerald-400"
                   >
                     Blockscout · {shortAddr(activeFactoryAddr)}
                     <ExternalLinkIcon className="size-3" />
@@ -354,7 +358,7 @@ export function AdminView({
                     href={`${explorerBase}/address/${activeOracleAddr}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 self-start font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400"
+                    className="inline-flex items-center gap-1 self-start font-mono text-[11px] text-neutral-600 underline decoration-neutral-400/60 underline-offset-2 transition-colors hover:text-emerald-600 dark:text-neutral-300 dark:decoration-neutral-500/60 dark:hover:text-emerald-400"
                   >
                     Blockscout · {shortAddr(activeOracleAddr)}
                     <ExternalLinkIcon className="size-3" />
@@ -404,7 +408,7 @@ export function AdminView({
                         href={`${explorerBase}/address/${savedAddr}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1 self-start font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400"
+                        className="inline-flex items-center gap-1 self-start font-mono text-[11px] text-neutral-600 underline decoration-neutral-400/60 underline-offset-2 transition-colors hover:text-emerald-600 dark:text-neutral-300 dark:decoration-neutral-500/60 dark:hover:text-emerald-400"
                       >
                         Blockscout · {shortAddr(savedAddr)}
                         <ExternalLinkIcon className="size-3" />
@@ -524,7 +528,7 @@ export function AdminView({
         {/* Foundry Deploy Reference */}
         <div className="rounded-2xl border border-black/10 bg-white/80 p-4 text-xs dark:border-white/10 dark:bg-white/[0.03]">
           <h2 className="text-sm font-semibold">Foundry Deployment Commands (Testnet 46630 & Mainnet 4663)</h2>
-          <pre className="mt-3 overflow-x-auto rounded-xl bg-neutral-950 p-3 font-mono text-[11px] leading-relaxed text-emerald-300">
+          <pre className="mt-3 overflow-x-auto rounded-xl bg-neutral-950 p-3 font-mono text-[11px] leading-relaxed text-neutral-200">
 {`# Robinhood Chain Testnet (Chain ID 46630)
 forge script script/DeployTestnet.s.sol --rpc-url https://rpc.testnet.chain.robinhood.com --broadcast
 

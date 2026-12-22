@@ -267,7 +267,7 @@ export function FactoryView({ tokens, walletAddress, onCreateBasket }: FactoryVi
                 className={`text-xs font-semibold tabular-nums ${
                   totalBps === 10_000
                     ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-amber-600 dark:text-amber-400'
+                    : 'text-neutral-500 dark:text-neutral-400'
                 }`}
               >
                 {totalBps.toLocaleString()} / 10,000 bps
@@ -318,7 +318,7 @@ export function FactoryView({ tokens, walletAddress, onCreateBasket }: FactoryVi
             <p className="mt-0.5 text-[11px] text-neutral-500 dark:text-neutral-400">
               Maps directly to <code className="font-mono">BasketFactory.createBasket(...)</code> on Chain 46630
             </p>
-            <pre className="mt-2.5 overflow-x-auto rounded-xl bg-neutral-950 p-3 font-mono text-[11px] leading-relaxed break-all whitespace-pre-wrap text-emerald-300 sm:break-words">
+            <pre className="mt-2.5 overflow-x-auto rounded-xl bg-neutral-950 p-3 font-mono text-[11px] leading-relaxed break-all whitespace-pre-wrap text-neutral-200 sm:break-words">
               {lastCalldata ?? liveCalldata}
             </pre>
           </div>

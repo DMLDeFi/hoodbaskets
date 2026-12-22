@@ -54,27 +54,24 @@ export function TokensView({
           <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
             <GlassButton
               size="md"
-              material="tinted"
               aria-label="Simulate AI Rally +7%"
-              className="bg-emerald-600 text-white shadow-none"
+              className="shadow-none"
               onClick={() => void onSimulateOracle({ preset: 'ai_rally' })}
             >
               AI Rally +7%
             </GlassButton>
             <GlassButton
               size="md"
-              material="tinted"
               aria-label="Simulate Tech Dip -5%"
-              className="bg-rose-600 text-white shadow-none"
+              className="shadow-none"
               onClick={() => void onSimulateOracle({ preset: 'tech_dip' })}
             >
               Tech Dip -5%
             </GlassButton>
             <GlassButton
               size="md"
-              material="tinted"
               aria-label="Simulate Random Oracle Tick"
-              className="bg-slate-700 text-white shadow-none dark:bg-slate-700 dark:text-white"
+              className="shadow-none"
               onClick={() => void onSimulateOracle({ preset: 'random_tick' })}
             >
               Random Tick
@@ -84,16 +81,16 @@ export function TokensView({
 
         {/* Testnet Faucet Banner (shown for Demo wallet or zero RPC balances) */}
         {showFaucetBanner && (
-          <div className="hood-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-500/30 bg-emerald-500/[0.07] px-4 py-3.5 shadow-none dark:border-emerald-400/25 dark:bg-emerald-500/[0.10]">
+          <div className="hood-panel flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-black/10 bg-white/80 px-4 py-3.5 shadow-none dark:border-white/10 dark:bg-white/[0.03]">
             <div className="flex min-w-0 items-start gap-2.5">
-              <WalletIcon className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-300" />
+              <WalletIcon className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <div className="min-w-0 text-xs leading-relaxed">
-                <p className="font-semibold text-emerald-900 dark:text-emerald-100">
+                <p className="font-semibold text-neutral-900 dark:text-neutral-100">
                   {isDemoWallet
                     ? 'Demo Wallet active — claim free Testnet ETH & Stock Tokens for live on-chain testing'
                     : 'Zero on-chain balances detected on Robinhood Chain Testnet (46630)'}
                 </p>
-                <p className="mt-0.5 text-emerald-800/85 dark:text-emerald-200/80">
+                <p className="mt-0.5 text-neutral-600 dark:text-neutral-400">
                   Use the official Robinhood Chain Testnet Faucet to request free gas ETH and Stock Tokens (AMZN, TSLA, AMD, PLTR, NFLX, SPY) to test live EIP-1193 vault transactions.
                 </p>
               </div>
@@ -103,7 +100,7 @@ export function TokensView({
               target="_blank"
               rel="noreferrer"
               aria-label="Open Robinhood Chain Testnet Faucet"
-              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-emerald-700 px-4 text-xs font-semibold text-white transition-colors duration-300 ease-in hover:bg-emerald-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 dark:bg-emerald-600 dark:hover:bg-emerald-500"
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-emerald-600 px-4 text-xs font-semibold text-white transition-colors duration-300 ease-in hover:bg-emerald-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             >
               Open Testnet Faucet
               <ExternalLinkIcon className="size-3.5" />
@@ -149,7 +146,7 @@ export function TokensView({
                       href={t.explorer_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-neutral-600 underline decoration-neutral-400/60 underline-offset-2 transition-colors hover:text-emerald-600 dark:text-neutral-300 dark:decoration-neutral-500/60 dark:hover:text-emerald-400"
                     >
                       {shortAddr(t.address)}
                       <ExternalLinkIcon className="size-3" />
@@ -200,7 +197,7 @@ export function TokensView({
                       href={t.explorer_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] text-sky-600 hover:underline dark:text-sky-400"
+                      className="mt-0.5 inline-flex items-center gap-1 font-mono text-[11px] text-neutral-600 underline decoration-neutral-400/60 underline-offset-2 transition-colors hover:text-emerald-600 dark:text-neutral-300 dark:decoration-neutral-500/60 dark:hover:text-emerald-400"
                     >
                       {shortAddr(t.address)}
                       <ExternalLinkIcon className="size-3" />

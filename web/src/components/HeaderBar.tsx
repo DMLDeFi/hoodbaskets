@@ -40,7 +40,7 @@ export function HeaderBar({
   const telemetry = health?.telemetry
 
   return (
-    <header className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b border-black/10 bg-white/85 px-3 py-2.5 backdrop-blur-md sm:px-4 dark:border-white/10 dark:bg-[#0d1017]/85">
+    <header className="flex w-full flex-wrap items-center justify-between gap-x-3 gap-y-2.5 border-b border-black/10 bg-white/85 px-3 py-2.5 backdrop-blur-md sm:px-4 dark:border-white/10 dark:bg-[#0c0c0f]/85">
       <div className="flex min-w-0 max-w-full shrink-0 items-center">
         <button
           type="button"
@@ -59,7 +59,9 @@ export function HeaderBar({
               </span>
               <GlassBadge
                 className={`shrink-0 ${
-                  telemetry?.rpc_online ? 'bg-emerald-600' : 'bg-amber-600'
+                  telemetry?.rpc_online
+                    ? 'bg-emerald-600'
+                    : 'bg-neutral-600 dark:bg-neutral-700'
                 }`}
               >
                 {telemetry?.rpc_online ? 'Live' : 'Sync'}

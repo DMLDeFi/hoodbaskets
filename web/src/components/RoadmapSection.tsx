@@ -23,7 +23,7 @@ const ROADMAP_PHASES: RoadmapPhase[] = [
     ],
     cardClass:
       'border-emerald-500/40 bg-emerald-500/[0.06] hover:border-emerald-500/60',
-    phaseClass: 'text-emerald-700 dark:text-emerald-300',
+    phaseClass: 'text-emerald-700 dark:text-emerald-400',
     badgeClass: 'bg-emerald-600 text-white',
   },
   {
@@ -36,9 +36,9 @@ const ROADMAP_PHASES: RoadmapPhase[] = [
       'Ambassador program and a Discord/Telegram community hub',
     ],
     cardClass:
-      'border-black/10 bg-black/[0.015] hover:border-sky-500/40 dark:border-white/10 dark:bg-white/[0.02]',
-    phaseClass: 'text-sky-700 dark:text-sky-300',
-    badgeClass: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+      'border-black/10 bg-black/[0.015] hover:border-black/25 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/25',
+    phaseClass: 'text-neutral-700 dark:text-neutral-300',
+    badgeClass: 'bg-black/5 text-neutral-600 dark:bg-white/10 dark:text-neutral-300',
   },
   {
     phase: 'Phase 3',
@@ -51,8 +51,8 @@ const ROADMAP_PHASES: RoadmapPhase[] = [
       'Fee dashboard and transparent treasury reporting',
     ],
     cardClass:
-      'border-black/10 bg-black/[0.015] hover:border-indigo-500/40 dark:border-white/10 dark:bg-white/[0.02]',
-    phaseClass: 'text-indigo-700 dark:text-indigo-300',
+      'border-black/10 bg-black/[0.015] hover:border-black/25 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/25',
+    phaseClass: 'text-neutral-700 dark:text-neutral-300',
     badgeClass: 'bg-black/5 text-neutral-600 dark:bg-white/10 dark:text-neutral-300',
   },
   {
@@ -66,8 +66,8 @@ const ROADMAP_PHASES: RoadmapPhase[] = [
       'Mobile-friendly app and portfolio tracker',
     ],
     cardClass:
-      'border-black/10 bg-black/[0.015] hover:border-amber-500/40 dark:border-white/10 dark:bg-white/[0.02]',
-    phaseClass: 'text-amber-700 dark:text-amber-300',
+      'border-black/10 bg-black/[0.015] hover:border-black/25 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/25',
+    phaseClass: 'text-neutral-700 dark:text-neutral-300',
     badgeClass: 'bg-black/5 text-neutral-600 dark:bg-white/10 dark:text-neutral-300',
   },
   {
@@ -81,8 +81,8 @@ const ROADMAP_PHASES: RoadmapPhase[] = [
       'Themed baskets (AI, energy, crypto-linked equities) as new Stock Tokens arrive',
     ],
     cardClass:
-      'border-black/10 bg-black/[0.015] hover:border-fuchsia-500/40 dark:border-white/10 dark:bg-white/[0.02]',
-    phaseClass: 'text-fuchsia-700 dark:text-fuchsia-300',
+      'border-black/10 bg-black/[0.015] hover:border-black/25 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/25',
+    phaseClass: 'text-neutral-700 dark:text-neutral-300',
     badgeClass: 'bg-black/5 text-neutral-600 dark:bg-white/10 dark:text-neutral-300',
     spanClass: 'md:col-span-2 lg:col-span-2',
     listClass: 'grid gap-1.5 sm:grid-cols-2',

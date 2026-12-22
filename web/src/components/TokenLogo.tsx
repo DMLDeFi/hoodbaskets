@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 interface TokenLogoProps {
   symbol: string
   className?: string
+  tone?: 'default' | 'marquee'
 }
 
 export interface TokenBrand {
@@ -82,16 +83,16 @@ export const TRADABLE_PILLS: TokenBrand[] = [
   TOKEN_BRANDS.USDC,
 ]
 
-export function TokenLogo({ symbol, className = 'size-5' }: TokenLogoProps) {
+export function TokenLogo({ symbol, className = 'size-5', tone = 'default' }: TokenLogoProps) {
   const sym = symbol.toUpperCase()
-  const brand = TOKEN_BRANDS[sym]
-  const bg = brand?.badgeBg ?? '#64748b'
-  const fg = brand?.iconColor ?? '#ffffff'
+  const toneClass =
+    tone === 'marquee'
+      ? 'bg-white/12 text-white ring-1 ring-white/20'
+      : 'bg-neutral-900 text-white ring-1 ring-black/10 dark:bg-neutral-800 dark:text-neutral-100 dark:ring-white/15'
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full ${className}`}
-      style={{ backgroundColor: bg, color: fg }}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full ${toneClass} ${className}`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 24 24" className="size-[64%]" fill="none">
@@ -196,10 +197,9 @@ export function TokenMarqueeRow({
           {pills.map((item, i) => (
             <span
               key={i}
-              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-white/15 pr-4 pl-2 text-xs font-semibold text-white shadow-none"
-              style={{ background: item.pillBg }}
+              className="inline-flex h-10 shrink-0 items-center gap-2 rounded-full border border-black/15 bg-neutral-900 pr-4 pl-2 text-xs font-semibold text-white shadow-none dark:border-white/15 dark:bg-neutral-800/95 dark:text-neutral-100"
             >
-              <TokenLogo symbol={item.symbol} className="size-6 ring-1 ring-white/25" />
+              <TokenLogo symbol={item.symbol} tone="marquee" className="size-6" />
               <span>{item.symbol}</span>
               <span aria-hidden className="text-white/60">
                 ·
