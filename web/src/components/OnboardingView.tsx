@@ -15,7 +15,7 @@ import {
   WalletIcon,
 } from './Icons'
 import { TokenMarqueeRow } from './TokenLogo'
-import { DisclaimerFooter } from './DisclaimerFooter'
+import { DisclaimerFooter, ProjectCaPill } from './DisclaimerFooter'
 import { RoadmapSection } from './RoadmapSection'
 
 export interface OnboardingViewProps {
@@ -193,6 +193,10 @@ export function OnboardingView({
                   ? `Wallet Ready · ${shortAddr(wallet.address)}`
                   : 'Connect Wallet'}
               </GlassButton>
+            </div>
+
+            <div className="pt-1">
+              <ProjectCaPill />
             </div>
           </div>
 
